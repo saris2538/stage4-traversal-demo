@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DFS Traversal Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="title">
+        <h1>DFS Traversal Viewer</h1>
+        <p class="sub">Browse the 15 traversal frames interactively.</p>
+      </div>
+
+      <div class="controls">
+        <button id="prevBtn" class="btn" type="button" aria-label="Previous step">◀ Prev</button>
+        <button id="nextBtn" class="btn" type="button" aria-label="Next step">Next ▶</button>
+
+        <button id="playBtn" class="btn btn-primary" type="button" aria-label="Play or pause">
+          ▶ Play
+        </button>
+
+        <div class="status">
+          <span id="stepLabel" class="badge">Step 1/15</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="viewer">
+      <div class="stage" role="region" aria-label="Image viewer">
+        <div id="loading" class="loading">Loading…</div>
+        <img id="frameImg" alt="DFS traversal frame" />
+      </div>
+
+      <div class="bottom-controls">
+        <div class="range-row">
+          <label for="stepRange">Step</label>
+          <input id="stepRange" type="range" min="1" max="15" value="1" />
+          <span id="rangeValue" class="mono">1</span>
+        </div>
+
+        <div class="jump-row">
+          <label for="stepSelect">Jump to</label>
+          <select id="stepSelect"></select>
+
+          <span class="hint">
+            Keyboard: <kbd>←</kbd>/<kbd>→</kbd>, <kbd>Space</kbd> (play/pause), <kbd>Home</kbd>/<kbd>End</kbd>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">Tip:</span> You can share a specific step using the URL hash like <span class="mono">#step=7</span>.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
